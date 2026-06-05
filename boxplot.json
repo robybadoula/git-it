@@ -4,16 +4,6 @@
   "data": {"name": "dataset"},
   "layer": [
     {
-      "params": [
-        {
-          "name": "grid",
-          "select": {
-            "type": "interval",
-            "encodings": ["y"]
-          },
-          "bind": "scales"
-        }
-      ],
       "mark": {
         "type": "boxplot",
         "extent": 1.5,
@@ -40,6 +30,16 @@
       }
     },
     {
+      "params": [
+        {
+          "name": "grid",
+          "select": {
+            "type": "interval",
+            "encodings": ["y"]
+          },
+          "bind": "scales"
+        }
+      ],
       "mark": {
         "type": "rect",
         "opacity": 0

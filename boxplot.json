@@ -2,18 +2,18 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Box plot of value by Tool with zoom, pan, and tooltip",
   "data": {"name": "dataset"},
-  "params": [
-    {
-      "name": "grid",
-      "select": {
-        "type": "interval",
-        "encodings": ["y"]
-      },
-      "bind": "scales"
-    }
-  ],
   "layer": [
     {
+      "params": [
+        {
+          "name": "grid",
+          "select": {
+            "type": "interval",
+            "encodings": ["y"]
+          },
+          "bind": "scales"
+        }
+      ],
       "mark": {
         "type": "boxplot",
         "extent": 1.5,

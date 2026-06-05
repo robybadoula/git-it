@@ -30,16 +30,6 @@
       }
     },
     {
-      "params": [
-        {
-          "name": "grid",
-          "select": {
-            "type": "interval",
-            "encodings": ["y"]
-          },
-          "bind": "scales"
-        }
-      ],
       "mark": {
         "type": "rect",
         "opacity": 0
@@ -107,6 +97,33 @@
             "format": ".2f"
           }
         ]
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "grid",
+          "select": {
+            "type": "interval",
+            "encodings": ["y"]
+          },
+          "bind": "scales"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "opacity": 0,
+        "size": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "Tool",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative"
+        }
       }
     }
   ]

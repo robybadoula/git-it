@@ -1,0 +1,130 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Box plot of value by Tool with zoom, pan, and tooltip",
+  "data": {"name": "dataset"},
+  "layer": [
+    {
+      "mark": {
+        "type": "boxplot",
+        "extent": 1.5,
+        "median": {"color": "white"},
+        "ticks": true
+      },
+      "encoding": {
+        "x": {
+          "field": "Tool",
+          "type": "nominal",
+          "title": "Tool",
+          "axis": {"labelAngle": -45}
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "Value"
+        },
+        "color": {
+          "field": "Tool",
+          "type": "nominal",
+          "legend": {"title": "Tool"}
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rect",
+        "opacity": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "Tool",
+          "type": "nominal"
+        },
+        "y": {
+          "aggregate": "min",
+          "field": "value",
+          "type": "quantitative"
+        },
+        "y2": {
+          "aggregate": "max",
+          "field": "value"
+        },
+        "tooltip": [
+          {
+            "field": "Tool",
+            "type": "nominal",
+            "title": "Tool"
+          },
+          {
+            "aggregate": "min",
+            "field": "value",
+            "type": "quantitative",
+            "title": "Min",
+            "format": ".2f"
+          },
+          {
+            "aggregate": "q1",
+            "field": "value",
+            "type": "quantitative",
+            "title": "Q1 (25%)",
+            "format": ".2f"
+          },
+          {
+            "aggregate": "median",
+            "field": "value",
+            "type": "quantitative",
+            "title": "Median",
+            "format": ".2f"
+          },
+          {
+            "aggregate": "mean",
+            "field": "value",
+            "type": "quantitative",
+            "title": "Mean",
+            "format": ".2f"
+          },
+          {
+            "aggregate": "q3",
+            "field": "value",
+            "type": "quantitative",
+            "title": "Q3 (75%)",
+            "format": ".2f"
+          },
+          {
+            "aggregate": "max",
+            "field": "value",
+            "type": "quantitative",
+            "title": "Max",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "grid",
+          "select": {
+            "type": "interval",
+            "encodings": ["y"]
+          },
+          "bind": "scales"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "opacity": 0,
+        "size": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "Tool",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative"
+        }
+      }
+    }
+  ]
+}
